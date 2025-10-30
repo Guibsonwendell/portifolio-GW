@@ -1,0 +1,540 @@
+/* ==================================== */
+/* 1. VARIÁVEIS E CONFIGURAÇÃO GERAL */
+/* ==================================== */
+:root {
+    /* Paleta */
+    --color-dark-green: #1A472A; /* Verde Escuro */
+    --color-medium-green: #2E8B57; /* Verde Médio */
+    --color-light-silver: #E0E0E0; /* Prata Claro */
+    --color-dark-silver: #9C9C9C; /* Prata Escuro */
+    --color-text: var(--color-light-silver);
+    --color-background: #0D1C13; /* Fundo muito escuro para contraste */
+
+    /* Tipografia */
+    --font-title: 'Orbitron', sans-serif;
+    --font-text: 'Montserrat', sans-serif;
+
+    /* Sombras/Brilho (Efeito metálico) */
+    --shadow-metallic-light: 0 0 10px rgba(224, 224, 224, 0.5), 0 0 20px rgba(224, 224, 224, 0.2);
+    --shadow-metallic-hover: 0 0 15px var(--color-light-silver), 0 0 30px rgba(46, 139, 87, 0.8);
+
+    /* Transição suave */
+    --transition-speed: 0.3s ease-in-out;
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-text);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    /* Fundo com gradiente sutil */
+    background-image: radial-gradient(circle at top left, var(--color-dark-green) 0%, transparent 25%),
+                      radial-gradient(circle at bottom right, #0F301B 0%, transparent 35%);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--color-medium-green);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--color-light-silver);
+}
+
+/* ==================================== */
+/* 2. EFEITOS ESPECIAIS (CSS PURE) */
+/* ==================================== */
+
+/* Efeito Metálico no Texto (Brilho Sutil) */
+.metallic-text {
+    /* Gradiente para simular reflexo metálico */
+    background: linear-gradient(135deg, var(--color-light-silver) 30%, var(--color-dark-silver) 50%, var(--color-light-silver) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; /* Torna a cor do texto transparente para ver o gradiente */
+    text-shadow: 0 0 5px rgba(224, 224, 224, 0.3); /* Brilho sutil */
+}
+
+/* Efeito Metálico em Botões/Elementos Interativos (Degradê + Sombra) */
+.metallic-effect {
+    background: linear-gradient(135deg, var(--color-light-silver) 0%, var(--color-dark-silver) 100%);
+    color: var(--color-dark-green);
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-metallic-light); /* Brilho leve */
+    transition: all var(--transition-speed);
+}
+
+.metallic-effect:hover, .cta-button:hover {
+    /* Aumenta o brilho e o gradiente no hover */
+    background: linear-gradient(135deg, white 0%, var(--color-dark-silver) 100%);
+    box-shadow: var(--shadow-metallic-hover);
+    transform: translateY(-2px);
+}
+
+/* Borda Metálica para Cards */
+.metallic-border {
+    border: 1px solid var(--color-dark-silver);
+    box-shadow: 0 0 8px rgba(224, 224, 224, 0.1);
+}
+
+/* Efeito de Hover em Cards e Ícones */
+.hover-effect {
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.hover-effect:hover {
+    transform: translateY(-5px); /* Leve movimento */
+    box-shadow: var(--shadow-metallic-hover); /* Aumenta o brilho */
+    background-color: var(--color-dark-green); /* Escurece o fundo ligeiramente */
+}
+
+/* ==================================== */
+/* 3. ANIMAÇÕES DE ENTRADA */
+/* ==================================== */
+
+/* Animação de fade-in para elementos individuais */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.delay-1 {
+    transition-delay: 0.2s;
+}
+
+.fade-in.delay-2 {
+    transition-delay: 0.4s;
+}
+
+.fade-in.delay-3 {
+    transition-delay: 0.6s;
+}
+
+.fade-in.delay-4 {
+    transition-delay: 0.8s;
+}
+
+/* Classe para ativar animações quando visível */
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================================== */
+/* 4. TIPOGRAFIA E TÍTULOS */
+/* ==================================== */
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    /* Usa o efeito metálico no texto */
+    display: inline-block;
+}
+
+h3 {
+    font-family: var(--font-title);
+    color: var(--color-medium-green);
+    margin-bottom: 10px;
+}
+
+/* ==================================== */
+/* 5. LAYOUT GERAL E SEÇÕES */
+/* ==================================== */
+
+.section {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- HEADER / NAVEGAÇÃO --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(13, 28, 19, 0.95); /* Fundo semi-transparente */
+    border-bottom: 1px solid var(--color-dark-green);
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-light-silver);
+}
+
+.nav a {
+    margin-left: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-content {
+    width: 100%;
+}
+
+.hero-content .fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-title {
+    font-family: var(--font-title);
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.hero-title span {
+    /* Aplica o efeito metálico apenas ao nome principal */
+    background: linear-gradient(135deg, white 20%, var(--color-dark-silver) 50%, white 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(224, 224, 224, 0.8);
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    color: var(--color-medium-green);
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    font-size: 1.1rem;
+    display: inline-block;
+}
+
+/* --- SOBRE MIM / EDUCAÇÃO --- */
+.sobre {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sobre.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.sobre-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.foto-perfil {
+    flex-shrink: 0; /* Não deixa a foto encolher */
+    border: 3px solid var(--color-medium-green);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: var(--shadow-metallic-light);
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.bio-text {
+    flex-grow: 1;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.educacao {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--color-dark-green);
+}
+
+.educacao ul {
+    list-style: none;
+}
+
+.educacao li {
+    margin-bottom: 5px;
+}
+
+.bullet {
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+/* --- HABILIDADES & PROJETOS (GRID) --- */
+.habilidades, .projetos {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.habilidades.fade-in, .projetos.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.habilidades-grid, .projetos-grid {
+    display: grid;
+    /* 3 colunas em desktop, responsivo */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.skill-card, .projeto-card {
+    background-color: var(--color-dark-green);
+    padding: 30px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card p, .projeto-card p {
+    color: var(--color-light-silver);
+    opacity: 0.9;
+}
+
+.tecnologias {
+    margin: 15px 0;
+}
+
+.tech-tag {
+    display: inline-block;
+    background-color: var(--color-medium-green);
+    color: var(--color-background);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: 600;
+    /* Usa o efeito metálico de texto */
+    color: var(--color-light-silver);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+}
+.project-link:hover {
+    text-shadow: 0 0 10px var(--color-medium-green);
+}
+
+/* --- CONTATO --- */
+.contato {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contato.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px;
+    background-color: var(--color-dark-green);
+    border-radius: 8px;
+    box-shadow: var(--shadow-metallic-light);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid var(--color-dark-silver);
+    border-radius: 5px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-text);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.social-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.social-icon {
+    font-size: 1.1rem;
+    margin: 0 15px;
+    padding: 5px 10px;
+    border: 1px dashed transparent;
+}
+.social-icon:hover {
+    border: 1px dashed var(--color-light-silver);
+}
+
+/* --- RODAPÉ --- */
+.footer {
+    text-align: center;
+    padding: 30px 5%;
+    background-color: var(--color-dark-green);
+    border-top: 1px solid var(--color-medium-green);
+    font-size: 0.9rem;
+    color: var(--color-dark-silver);
+}
+
+.footer-nav {
+    margin-top: 10px;
+}
+
+.footer-nav a {
+    color: var(--color-dark-silver);
+    margin: 0 10px;
+}
+
+.footer-nav a:hover {
+    color: var(--color-light-silver);
+}
+
+.separator {
+    color: var(--color-dark-silver);
+}
+
+/* ==================================== */
+/* 6. RESPONSIVIDADE (MEDIA QUERIES) */
+/* ==================================== */
+
+/* Telas Pequenas (Mobile) */
+@media (max-width: 768px) {
+    
+    .header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav a {
+        margin: 0 10px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 80px 5%;
+        min-height: 70vh;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    
+    /* Sobre Mim: Empilhamento vertical */
+    .sobre-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 20px;
+    }
+
+    .educacao {
+        text-align: left; /* Mantém a lista mais legível */
+    }
+
+    /* Grid de Habilidades e Projetos: Coluna única ou duas no máximo */
+    .habilidades-grid, .projetos-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    .social-links {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .social-icon {
+        margin: 0;
+    }
+
+    .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .footer-nav a, .separator {
+        margin: 5px 10px;
+    }
+}
+
+/* ==================================== */
+/* 7. CLASSES UTILITÁRIAS PARA JAVASCRIPT */
+/* ==================================== */
+
+.section-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Garante que tudo seja visível por padrão */
+body {
+    visibility: visible !important;
+}
+
+/* Debug - remover depois que estiver funcionando */
+.hero {
+    background-color: var(--color-background) !important;
+}
